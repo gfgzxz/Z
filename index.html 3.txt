@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlock Vocabulary Quiz — اختبار مفردات اللغة الإنجليزية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff8f7',
+              100: '#d7eeeb',
+              200: '#b3ddd8',
+              300: '#82c5be',
+              400: '#4fa59e',
+              500: '#338983',
+              600: '#276d69',
+              700: '#235856',
+              800: '#204746',
+              900: '#1e3c3b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+            en: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-en {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+    .translation-reveal {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F6F8FA] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="btn-home-logo" class="flex items-center gap-2.5 text-right group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition-colors">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight">Unlock Vocab Quiz</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">اختبار مفردات Unlock 1 &amp; 2</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-back-home" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>الوحدات</span>
+        </button>
+
+        <button id="btn-settings-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/40 dark:hover:bg-brand-900/70 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800 transition-colors" title="إعدادات الاختبار">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">الإعدادات</span>
+        </button>
+
+        <button id="btn-theme-toggle" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Quick Settings Bar -->
+    <div id="settings-drawer" class="hidden border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="toggle-shuffle-q" type="checkbox" class="sr-only peer" checked />
+            <div class="w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-brand-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:-translate-x-4"></div>
+            <span class="text-slate-700 dark:text-slate-200 font-medium">خلط الأسئلة</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="toggle-shuffle-o" type="checkbox" class="sr-only peer" checked />
+            <div class="w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-brand-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:-translate-x-4"></div>
+            <span class="text-slate-700 dark:text-slate-200 font-medium">خلط الخيارات</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="toggle-auto-speak" type="checkbox" class="sr-only peer" />
+            <div class="w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-brand-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:-translate-x-4"></div>
+            <span class="text-slate-700 dark:text-slate-200 font-medium">نطق الكلمة تلقائياً بعد الإجابة</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="toggle-sfx" type="checkbox" class="sr-only peer" checked />
+            <div class="w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-brand-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:-translate-x-4"></div>
+            <span class="text-slate-700 dark:text-slate-200 font-medium">مؤثرات صوتية</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400">اللهجة:</span>
+          <select id="select-accent" class="text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="en-US">American (US)</option>
+            <option value="en-GB">British (UK)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="space-y-8 animate-fade-in">
+
+      <!-- Hero & Quick Modes -->
+      <div class="rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-teal-700 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
+        <div class="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -right-10 -bottom-16 w-56 h-56 rounded-full bg-teal-300/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-teal-50 text-xs font-medium backdrop-blur-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="total-vocab-badge">196 كلمة • 12 وحدة</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">اختبار مفردات Unlock التفاعلي</h1>
+            <p class="text-teal-50/90 text-sm sm:text-base leading-relaxed">
+              تدرّب على تعريفات الكلمات بالإنجليزية مع 4 خيارات متعددة، نطق صوتي فوري لكل كلمة، وترجمة عربية تظهر تلقائياً بعد الإجابة.
+            </p>
+          </div>
+
+          <!-- Quick Action Cards -->
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <button id="btn-start-all" class="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-white text-brand-800 hover:bg-teal-50 font-bold shadow-sm transition-all active:scale-[0.98]">
+              <i data-lucide="layers" class="w-5 h-5 text-brand-600"></i>
+              <div class="text-right">
+                <div class="text-sm font-bold leading-tight">جميع الوحدات</div>
+                <div id="all-units-count-label" class="text-[11px] font-medium text-slate-500">كل الكلمات</div>
+              </div>
+            </button>
+
+            <div class="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm p-1.5 rounded-xl border border-white/20">
+              <button id="btn-start-random" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm transition-colors">
+                <i data-lucide="shuffle" class="w-4 h-4"></i>
+                <span>أسئلة عشوائية</span>
+              </button>
+              <select id="random-count-select" class="bg-transparent text-white text-sm font-semibold px-2 py-2 rounded-lg focus:outline-none cursor-pointer" title="عدد الأسئلة العشوائية">
+                <option value="10" class="text-slate-900">10</option>
+                <option value="20" class="text-slate-900" selected>20</option>
+                <option value="30" class="text-slate-900">30</option>
+                <option value="50" class="text-slate-900">50</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Shuffle & Audio Quick Toggles -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-4 py-3 shadow-sm">
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <span class="font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="settings-2" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+            خيارات الاختبار:
+          </span>
+          <button id="pill-shuffle-q" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors border">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>خلط الأسئلة: <strong id="pill-shuffle-q-state">مفعّل</strong></span>
+          </button>
+          <button id="pill-shuffle-o" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors border">
+            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+            <span>خلط الخيارات: <strong id="pill-shuffle-o-state">مفعّل</strong></span>
+          </button>
+        </div>
+
+        <!-- Book Filter Tabs -->
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg text-xs font-semibold">
+          <button data-filter="all" class="filter-tab px-3 py-1.5 rounded-md transition-colors">الكل</button>
+          <button data-filter="LS" class="filter-tab px-3 py-1.5 rounded-md transition-colors">Listening &amp; Speaking</button>
+          <button data-filter="RW" class="filter-tab px-3 py-1.5 rounded-md transition-colors">Reading &amp; Writing</button>
+        </div>
+      </div>
+
+      <!-- Units Grid -->
+      <div id="units-container" class="space-y-6"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5 animate-fade-in">
+
+      <!-- Quiz Top Meta Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="quiz-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800">
+              Unit
+            </span>
+            <h2 id="quiz-title" class="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base"></h2>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-lg">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span id="score-correct">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 px-2.5 py-1 rounded-lg">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+              <span id="score-wrong">0</span>
+            </span>
+            <span id="question-counter" class="text-slate-500 dark:text-slate-400 font-en">1 / 10</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 dark:bg-brand-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card (English LTR) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-6">
+
+        <!-- Definition Block -->
+        <div dir="ltr" class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="question-prompt-label" class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 font-en">
+              Choose the correct word for this definition
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span id="question-unit-tag" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-en"></span>
+              <button id="btn-speak-def" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 dark:bg-slate-800 dark:hover:bg-brand-900/50 dark:text-slate-300 dark:hover:text-brand-300 transition-colors" title="استمع لتعريف الكلمة">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span class="font-en">Listen</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="question-text" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed font-en"></p>
+
+          <!-- Arabic translation of the definition (revealed AFTER answering) -->
+          <div id="question-translation" dir="rtl" class="hidden translation-reveal pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex items-start gap-2">
+            <i data-lucide="languages" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>
+            <span id="question-translation-text"></span>
+          </div>
+        </div>
+
+        <!-- 4 Multiple Choice Options (English LTR) -->
+        <div id="options-list" dir="ltr" class="grid grid-cols-1 gap-3"></div>
+
+        <!-- Feedback & Next Bar -->
+        <div id="feedback-bar" class="hidden pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-in">
+          <div id="feedback-message" class="flex items-center gap-2.5 text-sm font-medium"></div>
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <button id="btn-speak-answer" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-brand-50 hover:bg-brand-100 dark:bg-brand-900/40 dark:hover:bg-brand-900/70 text-brand-700 dark:text-brand-300 transition-colors">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+              <span>نطق الإجابة</span>
+            </button>
+            <button id="btn-next-question" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all active:scale-[0.98]">
+              <span id="btn-next-label">السؤال التالي</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Bottom Quick Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
+        <div class="flex items-center gap-3">
+          <button id="btn-reshuffle-restart" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>إعادة الاختبار بخلط جديد</span>
+          </button>
+        </div>
+        <div class="hidden sm:block">اختصارات: <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">1-4</kbd> للاختيار • <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">Enter</kbd> للتالي</div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="hidden max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm text-center space-y-6">
+        <div id="result-icon-wrap" class="w-16 h-16 mx-auto rounded-2xl bg-brand-50 dark:bg-brand-900/50 text-brand-600 dark:text-brand-300 flex items-center justify-center">
+          <i data-lucide="trophy" class="w-8 h-8"></i>
+        </div>
+
+        <div class="space-y-1.5">
+          <h2 id="result-heading" class="text-2xl font-bold text-slate-900 dark:text-white">أحسنت!</h2>
+          <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
+
+        <!-- Score Stats -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+            <div id="res-percent" class="text-2xl font-bold text-brand-600 dark:text-brand-400 font-en">0%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">النسبة</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50">
+            <div id="res-correct" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-en">0</div>
+            <div class="text-xs text-emerald-700/80 dark:text-emerald-400/80 mt-0.5">صحيحة</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/50">
+            <div id="res-wrong" class="text-2xl font-bold text-rose-600 dark:text-rose-400 font-en">0</div>
+            <div class="text-xs text-rose-700/80 dark:text-rose-400/80 mt-0.5">خاطئة</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btn-retry-mistakes" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span id="btn-retry-mistakes-label">إعادة الأخطاء فقط</span>
+          </button>
+          <button id="btn-retry-same" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>إعادة الاختبار</span>
+          </button>
+          <button id="btn-results-home" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>العودة للوحدات</span>
+          </button>
+        </div>
+
+        <!-- Mistakes Breakdown -->
+        <div id="mistakes-summary-box" class="hidden text-right pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+          <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="bookmark-check" class="w-4 h-4 text-rose-500"></i>
+            <span>الكلمات التي تحتاج مراجعة:</span>
+          </h3>
+          <div id="mistakes-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE VOCABULARY DATASET (Unlock 1 & 2 — LS & RW — All 12 Units)
+    // =========================================================================
+    const UNITS = [
+      // --------------------- UNLOCK 1 LS ---------------------
+      {
+        id: 'u1-ls-7',
+        book: 'Unlock 1',
+        skill: 'LS',
+        skillLabel: 'Listening & Speaking',
+        unitTitle: 'Unit 7',
+        subtitle: 'Food & Culture',
+        words: [
+          { word: 'dishes', pos: 'n', def: 'food which is prepared in a special way and given a name.', arWord: 'أطباق (اسم)', arDef: 'طعام يُحضَّر بطريقة خاصة ويُطلق عليه اسم.' },
+          { word: 'meat', pos: 'n', def: 'parts of animals used as food.', arWord: 'لحم (اسم)', arDef: 'أجزاء من الحيوانات تُستخدم كطعام.' },
+          { word: 'rice', pos: 'n', def: 'small white or brown grains from a plant, which are cooked and eaten.', arWord: 'أرز (اسم)', arDef: 'حبوب صغيرة بيضاء أو بنية مأخوذة من نبات، يتم طبخها وأكلها.' },
+          { word: 'fast food', pos: 'n', def: 'food which is served very quickly in a restaurant because it is already prepared.', arWord: 'وجبات سريعة (اسم)', arDef: 'طعام يُقدَّم بسرعة كبيرة في المطعم لكونه مُعدّاً مسبقاً.' },
+          { word: 'vegetables', pos: 'n', def: 'plants which are used as food.', arWord: 'خضروات (اسم)', arDef: 'نباتات تُستخدم كطعام.' },
+          { word: 'international', pos: 'adj', def: 'from more than one country.', arWord: 'دولي / عالمي (صفة)', arDef: 'من أكثر من دولة.' },
+          { word: 'fish', pos: 'n', def: 'an animal which lives in water and swims using its tail and fins.', arWord: 'سمك (اسم)', arDef: 'حيوان يعيش في الماء ويسبح باستخدام ذيله وزعانفه.' },
+          { word: 'culture', pos: 'n', def: 'the usual way of living in a country or for a group of people.', arWord: 'ثقافة (اسم)', arDef: 'الطريقة المعتادة للعيش في بلد ما أو لمجموعة من الناس.' },
+          { word: 'enjoy', pos: 'v', def: 'to get pleasure from something.', arWord: 'يستمتع (فعل)', arDef: 'أن يجد المتعة في شيء ما.' },
+          { word: 'fresh', pos: 'adj', def: 'not old, dry or frozen.', arWord: 'طازج (صفة)', arDef: 'ليس قديماً، أو جافاً، أو مجمداً.' },
+          { word: 'healthy', pos: 'adj', def: 'good for your health.', arWord: 'صحي (صفة)', arDef: 'مفيد لصحتك.' },
+          { word: 'meal', pos: 'n', def: 'the food which you eat at breakfast, lunch or dinner.', arWord: 'وجبة (اسم)', arDef: 'الطعام الذي تتناوله في الإفطار أو الغداء أو العشاء.' },
+          { word: 'plant', pos: 'n', def: 'a living thing that has leaves and flowers and grows in earth.', arWord: 'نبات (اسم)', arDef: 'كائن حي له أوراق وزهور وينمو في الأرض.' },
+          { word: 'sandwich', pos: 'n', def: 'two slices of bread with food such as cheese or meat between them.', arWord: 'ساندويتش', arDef: 'شريحتان من الخبز بينهما حشوة مثل الجبن أو اللحم.' },
+          { word: 'noodles', pos: 'n', def: 'long, thin strips of pasta made from flour, water and eggs.', arWord: 'نودلز (شعيرية)', arDef: 'شرائط طويلة ورفيعة من المعكرونة مصنوعة من الدقيق والماء والبيض.' },
+          { word: 'pizza', pos: 'n', def: 'a flat round bread baked with tomato sauce, cheese and toppings.', arWord: 'بيتزا', arDef: 'خبز دائري مسطح يُخبز مع صلصة الطماطم والجبن والإضافات.' },
+          { word: 'salad', pos: 'n', def: 'a cold dish of mixed raw vegetables, often with dressing.', arWord: 'سلطة', arDef: 'طبق بارد من الخضروات النيئة المخلوطة، غالباً مع تتبيلة.' },
+          { word: 'taco', pos: 'n', def: 'a folded Mexican tortilla filled with meat, beans or vegetables.', arWord: 'تاكو', arDef: 'خبز تورتيلا مكسيكي مطوي محشو باللحم أو الفاصوليا أو الخضروات.' },
+          { word: 'chips', pos: 'n', def: 'long, thin pieces of potato cooked in hot oil.', arWord: 'بطاطس مقلية', arDef: 'قطع طويلة ورفيعة من البطاطس مقلية في الزيت الساخن.' },
+          { word: 'burger', pos: 'n', def: 'a flat round piece of cooked meat served in a bread roll.', arWord: 'برجر', arDef: 'قطعة لحم مستديرة مطبوخة تُقدَّم داخل خبز دائري.' },
+          { word: 'pasta', pos: 'n', def: 'an Italian food made from flour and water, such as spaghetti or macaroni.', arWord: 'مكرونة', arDef: 'طعام إيطالي مصنوع من الدقيق والماء مثل السباغيتي.' }
+        ]
+      },
+      {
+        id: 'u1-ls-8',
+        book: 'Unlock 1',
+        skill: 'LS',
+        skillLabel: 'Listening & Speaking',
+        unitTitle: 'Unit 8',
+        subtitle: 'Transport & Travel',
+        words: [
+          { word: 'accidents', pos: 'n', def: 'bad situations that are not expected and which cause pain or problems.', arWord: 'حوادث (اسم)', arDef: 'مواقف سيئة غير متوقعة تتسبب في ألم أو مشكلات.' },
+          { word: 'countryside', pos: 'n', def: 'land not in towns or cities.', arWord: 'الريف (اسم)', arDef: 'أراضٍ ليست في القرى أو المدن.' },
+          { word: 'ideas', pos: 'n', def: 'suggestions or plans for doing something.', arWord: 'أفكار (اسم)', arDef: 'اقتراحات أو خطط للقيام بشيء ما.' },
+          { word: 'pavement', pos: 'n', def: 'a hard path for people to walk on next to a road.', arWord: 'رصيف (اسم)', arDef: 'ممر صلب مخصص لسير المشاة بجوار الطريق.' },
+          { word: 'petrol', pos: 'n', def: 'liquid most cars need in order to move.', arWord: 'بنزين (اسم)', arDef: 'سائل تحتاجه معظم السيارات لكي تتحرك.' },
+          { word: 'share', pos: 'v', def: 'giving something that you have, so somebody else can use it.', arWord: 'يشارك (فعل)', arDef: 'إعطاء شيء تملكه لشخص آخر ليتمكن من استخدامه.' },
+          { word: 'bus', pos: 'n', def: 'a big vehicle which takes many people around a city.', arWord: 'حافلة / أوتوبيس (اسم)', arDef: 'مركبة كبيرة تنقل العديد من الأشخاص حول المدينة.' },
+          { word: 'journey', pos: 'n', def: 'when you move from one place to another by car, bus, train, the metro, etc.', arWord: 'رحلة (اسم)', arDef: 'عندما تنتقل من مكان إلى آخر بواسطة سيارة، حافلة، قطار، مترو، إلخ.' },
+          { word: 'metro', pos: 'n', def: 'trains which travel underground in a city (in London, people call it the Underground).', arWord: 'مترو (اسم)', arDef: 'قطارات تسير تحت الأرض داخل المدينة (في لندن يُطلق عليه Underground).' },
+          { word: 'passenger', pos: 'n', def: 'somebody who travels in a car, bus, etc., but doesn\'t drive it.', arWord: 'راكب / مسافر (اسم)', arDef: 'شخص يسافر في سيارة، حافلة، إلخ، ولكنه لا يقودها.' },
+          { word: 'taxi', pos: 'n', def: 'a car with a driver who you pay to take you somewhere.', arWord: 'تاكسي / سيارة أجرة (اسم)', arDef: 'سيارة يقودها سائق تدفع له المال ليأخذك إلى مكان ما.' },
+          { word: 'ticket', pos: 'n', def: 'a small piece of paper or a digital document which shows you paid to do something.', arWord: 'تذكرة (اسم)', arDef: 'قطعة صغيرة من الورق أو مستند رقمي يوضح أنك دفعت مقابل القيام بشيء ما.' },
+          { word: 'train', pos: 'n', def: 'a long, thin vehicle which travels on metal tracks and carries people or things.', arWord: 'قطار (اسم)', arDef: 'مركبة طويلة وضيقة تسير على قضبان معدنية وتنقل الأشخاص أو البضائع.' },
+          { word: 'travel', pos: 'v', def: 'to go from one place to another, usually over a long distance.', arWord: 'يسافر (فعل)', arDef: 'الانتقال من مكان إلى آخر، عادةً لمسافة طويلة.' }
+        ]
+      },
+
+      // --------------------- UNLOCK 2 LS ---------------------
+      {
+        id: 'u2-ls-1',
+        book: 'Unlock 2',
+        skill: 'LS',
+        skillLabel: 'Listening & Speaking',
+        unitTitle: 'Unit 1',
+        subtitle: 'Places & Geography',
+        words: [
+          { word: 'strange', pos: 'adj', def: 'different from the usual or normal; unusual or not expected.', arWord: 'غريب (صفة)', arDef: 'مختلف عن المألوف أو المعتاد؛ غير عادي أو غير متوقع.' },
+          { word: 'bridge', pos: 'n', def: 'something built over a river or road that lets people, cars or trains go across.', arWord: 'جسر (اسم)', arDef: 'شيء يُبنى فوق نهر أو طريق ليسمح للناس أو السيارات أو القطارات بالعبور.' },
+          { word: 'rocks', pos: 'n', def: 'hard pieces of the material that the Earth is made of.', arWord: 'صخور (اسم)', arDef: 'قطع صلبة من المادة التي تتكون منها الأرض.' },
+          { word: 'recognize', pos: 'v', def: 'to know something because you have seen it before.', arWord: 'يتعرف على (فعل)', arDef: 'معرفة شيء ما لأنك رأيته من قبل.' },
+          { word: 'cave', pos: 'n', def: 'a large hole in the side of a mountain or under the ground.', arWord: 'كهف (اسم)', arDef: 'تجويف كبير في جانب الجبل أو تحت الأرض.' },
+          { word: 'ancient', pos: 'adj', def: 'from a long time ago; very old.', arWord: 'قديم / عتيق (صفة)', arDef: 'من زمن بعيد جداً؛ قديم للغاية.' },
+          { word: 'apartment', pos: 'n', def: 'a room or set of rooms where somebody lives, in a big building.', arWord: 'شقة (اسم)', arDef: 'غرفة أو مجموعة من الغرف يعيش فيها شخص ما داخل مبنى كبير.' },
+          { word: 'capital', pos: 'n', def: 'the most important city in a country or state, where the government is.', arWord: 'عاصمة (اسم)', arDef: 'المدينة الأهم في دولة أو ولاية، حيث يوجد مقر الحكومة.' },
+          { word: 'is located', pos: 'v', def: 'to be situated or found in a particular place.', arWord: 'يقع', arDef: 'يوجد أو يقع في مكان معين.' },
+          { word: 'area', pos: 'n', def: 'a particular part of a place, city, or country.', arWord: 'منطقة / جزء', arDef: 'جزء معين من مكان أو مدينة أو دولة.' },
+          { word: 'traffic', pos: 'n', def: 'all the cars and vehicles moving along a road.', arWord: 'الازدحام المروري / حركة السير', arDef: 'السيارات والمركبات التي تسير على الطريق.' },
+          { word: 'lake', pos: 'n', def: 'a large area of water surrounded by land.', arWord: 'بحيرة', arDef: 'مساحة كبيرة من الماء تحيط بها اليابسة.' },
+          { word: 'woods', pos: 'n', def: 'an area of land covered with many growing trees, smaller than a forest.', arWord: 'غابات', arDef: 'منطقة من الأرض مغطاة بالعديد من الأشجار.' },
+          { word: 'field', pos: 'n', def: 'an open area of green land used for farming or animals.', arWord: 'حقل / مساحة خضراء مفتوحة', arDef: 'مساحة مفتوحة من الأرض الخضراء تُستخدم للزراعة أو الحيوانات.' }
+        ]
+      },
+      {
+        id: 'u2-ls-2',
+        book: 'Unlock 2',
+        skill: 'LS',
+        skillLabel: 'Listening & Speaking',
+        unitTitle: 'Unit 2',
+        subtitle: 'Festivals & Celebrations',
+        words: [
+          { word: 'festival', pos: 'n', def: 'a series of special events and performances over several days.', arWord: 'مهرجان / احتفال', arDef: 'سلسلة من الفعاليات والعروض الخاصة على مدى عدة أيام.' },
+          { word: 'frozen', pos: 'adj', def: 'turned into ice.', arWord: 'متجمد', arDef: 'متحول إلى جليد.' },
+          { word: 'amazing', pos: 'adj', def: 'very surprising.', arWord: 'مذهل', arDef: 'مفاجئ للغاية / مفاجئ جداً.' },
+          { word: 'attracts', pos: 'v', def: 'makes people go there by being interesting and enjoyable.', arWord: 'يجذب', arDef: 'تجذب الناس إليها بكونها مثيرة للاهتمام وممتعة.' },
+          { word: 'lecture', pos: 'n', def: 'a formal talk about a subject.', arWord: 'محاضرة', arDef: 'حديث رسمي أو تعليمي حول موضوع معين.' },
+          { word: 'activities', pos: 'n', def: 'things you do for enjoyment, especially organized events.', arWord: 'أنشطة', arDef: 'أشياء تقوم بها من أجل الاستمتاع، وخاصة الفعاليات المنظمة.' },
+          { word: 'traditional', pos: 'adj', def: 'part of older ways of doing things and older ideas.', arWord: 'تقليدي', arDef: 'مرتبط بأساليب وأفكار متوارثة وقديمة.' },
+          { word: 'culture', pos: 'n', def: 'habits and traditions of a country or group of people.', arWord: 'ثقافة', arDef: 'عادات وتقاليد بلد ما أو مجموعة من الناس.' },
+          { word: 'entertainment', pos: 'n', def: 'shows, films, games or other ways of having fun.', arWord: 'الترفيه', arDef: 'عروض أو أفلام أو ألعاب أو غيرها من وسائل الاستمتاع.' },
+          { word: 'enjoyed', pos: 'v', def: 'got pleasure from something.', arWord: 'استمتع بـ', arDef: 'نال / شعر بالمتعة من شيء ما.' },
+          { word: 'celebrate', pos: 'v', def: 'to do something special to mark a happy event or occasion.', arWord: 'يحتفل بـ', arDef: 'القيام بشيء خاص للاحتفال بمناسبة سعيدة.' },
+          { word: 'costumes', pos: 'n', def: 'special clothes worn for a festival, party or performance.', arWord: 'أزياء للمناسبات والاحتفالات', arDef: 'ملابس خاصة تُرتدى في المهرجانات أو الحفلات أو العروض.' },
+          { word: 'dish', pos: 'n', def: 'food prepared in a particular way as part of a meal.', arWord: 'طبق / وجبة', arDef: 'طعام مُحضَّر بطريقة معينة كجزء من وجبة.' },
+          { word: 'decorates', pos: 'v', def: 'makes a place look more attractive by adding nice things to it.', arWord: 'يُزيّن / تُزيّن', arDef: 'يجعل المكان أكثر جمالاً بإضافة أشياء جميلة إليه.' },
+          { word: 'fireworks', pos: 'n', def: 'small objects that explode in the sky to make bright lights and loud noises.', arWord: 'ألعاب نارية', arDef: 'أجسام صغيرة تنفجر في السماء لتصدر أضواء زاهية وأصواتاً عالية.' },
+          { word: 'gifts', pos: 'n', def: 'things that you give to someone on a special occasion.', arWord: 'هدايا', arDef: 'أشياء تقدمها لشخص ما في مناسبة خاصة.' },
+          { word: 'parade', pos: 'n', def: 'a public celebration where people and vehicles move down a street together.', arWord: 'موكب / مسيرة استعراضية', arDef: 'احتفال عام يسير فيه الناس والمركبات معاً في الشارع.' }
+        ]
+      },
+      {
+        id: 'u2-ls-3',
+        book: 'Unlock 2',
+        skill: 'LS',
+        skillLabel: 'Listening & Speaking',
+        unitTitle: 'Unit 3',
+        subtitle: 'Technology & Devices',
+        words: [
+          { word: 'app', pos: 'n', def: 'a computer program with a particular purpose.', arWord: 'تطبيق (اسم)', arDef: 'برنامج حاسوبي ذو غرض محدد.' },
+          { word: 'battery', pos: 'n', def: 'an object that provides electricity for things such as radios, toys or cars.', arWord: 'بطارية (اسم)', arDef: 'أداة توفر الكهرباء لأشياء مثل أجهزة الراديو أو الألعاب أو السيارات.' },
+          { word: 'charge', pos: 'v', def: 'to put electricity into something.', arWord: 'يشحن (فعل)', arDef: 'تزويد شيء ما بالطاقة الكهربائية.' },
+          { word: 'charger', pos: 'n', def: 'a piece of equipment used for putting electricity in a battery.', arWord: 'شاحن (اسم)', arDef: 'جهاز يُستخدم لتزويد البطارية بالكهرباء.' },
+          { word: 'keys', pos: 'n', def: 'one of the parts you press on a computer keyboard to produce letters and numbers.', arWord: 'مفاتيح / أزرار (اسم)', arDef: 'أحد الأجزاء التي تضغط عليها في لوحة مفاتيح الحاسوب لكتابة الحروف والأرقام.' },
+          { word: 'mobile device', pos: 'n', def: 'any piece of electronic equipment such as a phone or small computer that you can use in different places.', arWord: 'جهاز محمول (اسم)', arDef: 'أي جهاز إلكتروني مثل الهاتف أو الحاسوب الصغير يمكنك استخدامه في أماكن مختلفة.' },
+          { word: 'phone', pos: 'n', def: 'a device that makes it possible for you to speak to somebody in another place who has a similar device.', arWord: 'هاتف (اسم)', arDef: 'جهاز يتيح لك التحدث إلى شخص في مكان آخر يمتلك جهازاً مشابهاً.' },
+          { word: 'social media', pos: 'n', def: 'websites and computer programs that allow people to communicate and share information on the internet.', arWord: 'وسائل التواصل الاجتماعي (اسم)', arDef: 'مواقع إلكترونية وبرامج حاسوبية تسمح للناس بالتواصل ومشاركة المعلومات على الإنترنت.' },
+          { word: 'surf', pos: 'v', def: 'to look at information on the internet by moving from one page to another.', arWord: 'يتصفح (فعل)', arDef: 'تصفح المعلومات على شبكة الإنترنت من خلال الانتقال من صفحة إلى أخرى.' },
+          { word: 'tablet', pos: 'n', def: 'a small, flat computer that is controlled by touching the screen or by using a special pen.', arWord: 'جهاز لوحي / تابلت (اسم)', arDef: 'حاسوب صغير مسطح، يتم التحكم فيه عن طريق لمس الشاشة أو باستخدام قلم خاص.' },
+          { word: 'text', pos: 'v', def: 'to send a message from a mobile phone.', arWord: 'يرسل رسالة نصية (فعل)', arDef: 'إرسال رسالة من هاتف محمول.' },
+          { word: 'affects', pos: 'v', def: 'to cause somebody or something to change.', arWord: 'يؤثر / تؤثر (فعل)', arDef: 'إحداث تغيير في شخص ما أو شيء ما.' },
+          { word: 'stupid', pos: 'adj', def: 'silly or not intelligent.', arWord: 'غبي (صفة)', arDef: 'سخيف أو أحمق وغير ذكي.' },
+          { word: 'file', pos: 'n', def: 'a collection of information stored in one place on a computer.', arWord: 'ملف (اسم)', arDef: 'مجموعة من المعلومات المخزنة في مكان واحد على جهاز الحاسوب.' },
+          { word: 'lazy', pos: 'adj', def: 'not wanting to work or use any effort.', arWord: 'كسول (صفة)', arDef: 'لا يرغب في العمل أو بذل أي جهد.' },
+          { word: 'memory', pos: 'n', def: 'the ability to remember.', arWord: 'الذاكرة (اسم)', arDef: 'القدرة على التذكر.' },
+          { word: 'computer / laptop', pos: 'n', def: 'an electronic machine used for storing and working with information, often portable.', arWord: 'كمبيوتر / لاب توب (حاسب محمول)', arDef: 'جهاز إلكتروني يُستخدم لتخزين المعلومات والعمل عليها.' },
+          { word: 'go online', pos: 'v', def: 'to connect to the internet to use websites or apps.', arWord: 'متصل بالإنترنت / يدخل الإنترنت', arDef: 'الاتصال بشبكة الإنترنت لاستخدام المواقع أو التطبيقات.' },
+          { word: 'keyboard', pos: 'n', def: 'the set of keys you press to type on a computer.', arWord: 'لوحة المفاتيح', arDef: 'مجموعة الأزرار التي تضغط عليها للكتابة على الحاسوب.' },
+          { word: 'log in', pos: 'v', def: 'to enter your username and password to access a computer or website.', arWord: 'تسجيل الدخول', arDef: 'إدخال اسم المستخدم وكلمة المرور للدخول إلى جهاز أو موقع.' },
+          { word: 'mouse', pos: 'n', def: 'a small hand-held device used to move the cursor on a computer screen.', arWord: 'الماوس / فأرة التحكم', arDef: 'جهاز صغير يُمسك باليد لتحريك المؤشر على شاشة الحاسوب.' },
+          { word: 'password', pos: 'n', def: 'a secret word or set of characters used to unlock an account or device.', arWord: 'كلمة السر / كلمة المرور', arDef: 'كلمة سرية أو رموز تُستخدم لفتح حساب أو جهاز.' },
+          { word: 'shut down', pos: 'v', def: 'to completely turn off a computer or electronic machine.', arWord: 'يغلق الجهاز', arDef: 'إيقاف تشغيل الحاسوب أو الجهاز الإلكتروني بالكامل.' },
+          { word: 'the cloud', pos: 'n', def: 'online storage space where files and data are kept on the internet.', arWord: 'التخزين السحابي - السحابة الإلكترونية', arDef: 'مساحة تخزين على الإنترنت لحفظ الملفات والبيانات.' },
+          { word: 'turn off / on', pos: 'v', def: 'to stop or start the power of a machine or light.', arWord: 'يطفئ / يشغل الجهاز', arDef: 'إيقاف أو تشغيل الطاقة في جهاز أو إضاءة.' },
+          { word: 'Wi-Fi', pos: 'n', def: 'a wireless system that connects devices to the internet.', arWord: 'واي فاي - شبكة الاتصال اللاسلكي', arDef: 'نظام لاسلكي يربط الأجهزة بشبكة الإنترنت.' },
+          { word: 'accident', pos: 'n', def: 'an unexpected event that causes damage or injury.', arWord: 'حادثة', arDef: 'حدث غير متوقع يسبب ضرراً أو إصابة.' },
+          { word: 'disability', pos: 'n', def: 'a physical or mental condition that limits a person\'s movements or activities.', arWord: 'إعاقة', arDef: 'حالة جسدية أو ذهنية تحد من حركة الشخص أو أنشطته.' },
+          { word: 'look after', pos: 'v', def: 'to take care of someone or something.', arWord: 'يعتني بـ', arDef: 'الاهتمام بشخص ما أو شيء ما.' },
+          { word: 'assistant', pos: 'n', def: 'a person whose job is to help someone else with their work.', arWord: 'مساعد', arDef: 'شخص وظيفته مساعدة شخص آخر في عمله.' },
+          { word: 'delivers', pos: 'v', def: 'takes goods, letters, or packages to a specific place.', arWord: 'يوصل / يسلّم', arDef: 'ينقل البضائع أو الرسائل أو الطرود إلى مكان محدد.' },
+          { word: 'research', pos: 'n', def: 'careful study of a subject to discover new facts or information.', arWord: 'بحث / دراسة', arDef: 'دراسة دقيقة لموضوع ما لاكتشاف حقائق أو معلومات جديدة.' },
+          { word: 'collected', pos: 'v', def: 'gathered things or data together from different places.', arWord: 'جمعت', arDef: 'جمع أشياء أو بيانات معاً من أماكن مختلفة.' },
+          { word: 'information', pos: 'n', def: 'facts or details about a person, thing, or situation.', arWord: 'معلومات', arDef: 'حقائق أو تفاصيل حول شخص أو شيء أو موقف.' },
+          { word: 'developed', pos: 'v', def: 'created, designed, or improved something over time.', arWord: 'طوّرت / ابتكرت', arDef: 'ابتكر أو صمم أو حسّن شيئاً ما مع مرور الوقت.' }
+        ]
+      },
+      {
+        id: 'u2-ls-4',
+        book: 'Unlock 2',
+        skill: 'LS',
+        skillLabel: 'Listening & Speaking',
+        unitTitle: 'Unit 4',
+        subtitle: 'Weather & Feelings',
+        words: [
+          { word: 'prefer', pos: 'v', def: 'to like one thing or person better than another.', arWord: 'يفضّل', arDef: 'أن تحب شيئاً أو شخصاً أكثر من غيره.' },
+          { word: 'cool', pos: 'adj', def: 'slightly cold in a pleasant and refreshing way.', arWord: 'معتدل البرودة / لطيف', arDef: 'بارد قليلاً بطريقة لطيفة ومنعشة.' },
+          { word: 'angry', pos: 'adj', def: 'feeling strong displeasure or annoyance about something.', arWord: 'غاضب', arDef: 'الشعور باستياء أو انزعاج شديد تجاه أمر ما.' },
+          { word: 'humid', pos: 'adj', def: 'warm and containing a lot of moisture in the air.', arWord: 'رطب', arDef: 'دافئ ويحتوي على الكثير من الرطوبة في الهواء.' },
+          { word: 'dry', pos: 'adj', def: 'having little or no rain or moisture.', arWord: 'جاف', arDef: 'قليل المطر أو الرطوبة أو خالٍ منها.' },
+          { word: 'upset', pos: 'adj', def: 'feeling unhappy, worried, or disappointed.', arWord: 'منزعج / متضايق', arDef: 'الشعور بالحزن أو القلق أو خيبة الأمل.' },
+          { word: 'energy', pos: 'n', def: 'the strength and power needed to be active and do work.', arWord: 'طاقة', arDef: 'القوة والنشاط اللازمان للعمل والحركة.' },
+          { word: 'become', pos: 'v', def: 'to start to be or change into something.', arWord: 'يُصبح', arDef: 'يبدأ بأن يكون أو يتحول إلى حالة جديدة.' },
+          { word: 'unusual', pos: 'adj', def: 'different from what is normal or common.', arWord: 'غير عادي / فريد / غير مألوف', arDef: 'مختلف عمّا هو عادي أو شائع.' },
+          { word: 'discover', pos: 'v', def: 'to find something new or learn about it for the first time.', arWord: 'يكتشف', arDef: 'إيجاد شيء جديد أو معرفته لأول مرة.' },
+          { word: 'disappear', pos: 'v', def: 'to stop being visible or stop existing.', arWord: 'يختفي', arDef: 'لم يعد مرئياً أو توقف عن الوجود.' },
+          { word: 'believe', pos: 'v', def: 'to feel sure that something is true.', arWord: 'يعتقد', arDef: 'الشعور بالثقة بأن شيئاً ما صحيح.' },
+          { word: 'carefully', pos: 'adv', def: 'with great attention in order to avoid mistakes or danger.', arWord: 'بعناية', arDef: 'بانتباه شديد لتجنب الأخطاء أو الخطر.' }
+        ]
+      },
+
+      // --------------------- UNLOCK 1 RW ---------------------
+      {
+        id: 'u1-rw-7',
+        book: 'Unlock 1',
+        skill: 'RW',
+        skillLabel: 'Reading & Writing',
+        unitTitle: 'Unit 7',
+        subtitle: 'Food & Drink',
+        words: [
+          { word: 'bread', pos: 'n', def: 'a basic food made from flour, water and salt mixed together and baked.', arWord: 'خبز (اسم)', arDef: 'غذاء أساسي يُصنع من الدقيق والماء والملح الممزوجة معاً وتُخبز.' },
+          { word: 'same', pos: 'adj', def: 'like something else.', arWord: 'مشابه (صفة)', arDef: 'يشبه أو مماثل لشيء آخر.' },
+          { word: 'different', pos: 'adj', def: 'not the same.', arWord: 'مختلف (صفة)', arDef: 'ليس نفس الشيء / ليس مماثلاً.' },
+          { word: 'types', pos: 'n', def: 'a group of things which are like each other.', arWord: 'أنواع (اسم)', arDef: 'مجموعة من الأشياء المتشابهة.' },
+          { word: 'honey', pos: 'n', def: 'a sweet and sticky food made by bees.', arWord: 'عسل (اسم)', arDef: 'طعام حلو ولزج يصنعه النحل.' },
+          { word: 'drinks', pos: 'n', def: 'liquids that you can put in your mouth and swallow, like water or juice.', arWord: 'مشروبات (اسم)', arDef: 'سوائل يمكنك وضعها في فمك وابتلاعها، مثل الماء أو العصير.' },
+          { word: 'prepares', pos: 'v', def: 'to make something.', arWord: 'يُعدّ / يجهّز (فعل)', arDef: 'يصنع شيئاً.' },
+          { word: 'cereal', pos: 'n', def: 'a breakfast food made from grains, usually eaten with milk.', arWord: 'رقائق الذرة', arDef: 'طعام إفطار مصنوع من الحبوب يُؤكل عادةً مع الحليب.' },
+          { word: 'dish', pos: 'n', def: 'a particular kind of prepared food served as a meal.', arWord: 'طبق', arDef: 'نوع معين من الطعام المُحضَّر يُقدَّم كوجبة.' },
+          { word: 'fish', pos: 'n', def: 'an animal that lives in water and is eaten as food.', arWord: 'سمك', arDef: 'حيوان يعيش في الماء ويُؤكل كطعام.' },
+          { word: 'meal', pos: 'n', def: 'an occasion when you eat food, such as breakfast, lunch or dinner.', arWord: 'وجبة', arDef: 'مناسبة لتناول الطعام مثل الإفطار أو الغداء أو العشاء.' },
+          { word: 'meat', pos: 'n', def: 'the flesh of animals eaten as food.', arWord: 'لحمة', arDef: 'لحم الحيوانات الذي يُؤكل كطعام.' },
+          { word: 'milk', pos: 'n', def: 'a white liquid produced by cows and used for drinking or cooking.', arWord: 'لبن / حليب', arDef: 'سائل أبيض يُشرب أو يُستخدم في الطبخ.' },
+          { word: 'rice', pos: 'n', def: 'small white or brown grains cooked as a staple food.', arWord: 'أرز', arDef: 'حبوب صغيرة بيضاء أو بنية تُطبخ كطعام أساسي.' },
+          { word: 'served with', pos: 'v', def: 'given or presented together with another food or drink.', arWord: 'يُقدّم مع', arDef: 'يُقدَّم برفقة طعام أو شراب آخر.' },
+          { word: 'vegetables', pos: 'n', def: 'edible plants such as carrots, tomatoes and onions.', arWord: 'خضروات', arDef: 'نباتات صالحة للأكل مثل الجزر والطماطم والبصل.' }
+        ]
+      },
+      {
+        id: 'u1-rw-8',
+        book: 'Unlock 1',
+        skill: 'RW',
+        skillLabel: 'Reading & Writing',
+        unitTitle: 'Unit 8',
+        subtitle: 'Transport & Habits',
+        words: [
+          { word: 'drive', pos: 'v', def: 'to make a car, bus or train move, and control what it does.', arWord: 'يقود (فعل)', arDef: 'قيادة سيارة أو حافلة أو قطار، والتحكم في حركتها.' },
+          { word: 'prefer', pos: 'v', def: 'to like somebody or something more than another person or thing.', arWord: 'يُفضّل (فعل)', arDef: 'أن تحب شخصاً أو شيئاً أكثر من شخص أو شيء آخر.' },
+          { word: 'report', pos: 'n', def: 'information about an event or situation.', arWord: 'تقرير (اسم)', arDef: 'معلومات حول حدث أو موقف.' },
+          { word: 'result', pos: 'n', def: 'information which you get from something, like an exam, a survey, a medical test, etc.', arWord: 'نتيجة (اسم)', arDef: 'معلومات تحصل عليها من شيء ما، مثل امتحان أو استطلاع رأي أو فحص طبي.' },
+          { word: 'ride', pos: 'v', def: 'to travel by sitting on a bike or motorbike, in a bus or metro, etc.', arWord: 'يركب (فعل)', arDef: 'الانتقال عن طريق الجلوس على دراجة هوائية أو نارية، أو داخل حافلة أو قطار أنفاق.' },
+          { word: 'spend', pos: 'v', def: 'to use time by doing something.', arWord: 'يَقضي (فعل)', arDef: 'استخدام الوقت في فعل شيء ما.' },
+          { word: 'take', pos: 'v', def: 'to travel somewhere using a taxi, bus or train.', arWord: 'يأخذ (فعل)', arDef: 'السفر إلى مكان ما باستخدام سيارة أجرة أو حافلة أو قطار.' },
+          { word: 'bicycle', pos: 'n', def: 'a two-wheeled vehicle that you move by pushing pedals with your feet.', arWord: 'دراجة', arDef: 'مركبة ذات عجلتين تتحرك بدفع الدواسات بالقدمين.' },
+          { word: 'metro', pos: 'n', def: 'an underground railway system in a large city.', arWord: 'مترو', arDef: 'نظام قطارات يسير تحت الأرض في مدينة كبيرة.' },
+          { word: 'motorbike', pos: 'n', def: 'a fast two-wheeled vehicle with an engine.', arWord: 'موتوسيكل / دراجة نارية', arDef: 'مركبة سريعة ذات عجلتين تعمل بمحرك.' },
+          { word: 'on foot', pos: 'phr', def: 'travelling by walking rather than using a vehicle.', arWord: 'سيراً على الأقدام', arDef: 'التنقل مشياً بدلاً من استخدام مركبة.' },
+          { word: 'traffic', pos: 'n', def: 'the vehicles moving along roads in an area.', arWord: 'مرور', arDef: 'المركبات التي تتحرك على الطرق في منطقة ما.' },
+          { word: 'train', pos: 'n', def: 'a connected line of railway carriages pulled along metal tracks.', arWord: 'قطار', arDef: 'سلسلة عربات متصلة تسير على قضبان معدنية.' }
+        ]
+      },
+
+      // --------------------- UNLOCK 2 RW ---------------------
+      {
+        id: 'u2-rw-1',
+        book: 'Unlock 2',
+        skill: 'RW',
+        skillLabel: 'Reading & Writing',
+        unitTitle: 'Unit 1',
+        subtitle: 'Cities & Places',
+        words: [
+          { word: 'area', pos: 'n', def: 'a region or part of a larger place, like a country or city.', arWord: 'منطقة (اسم)', arDef: 'إقليم أو جزء من مكان أكبر، مثل دولة أو مدينة.' },
+          { word: 'cheap', pos: 'adj', def: 'not expensive, or costs less than usual.', arWord: 'رخيص (صفة)', arDef: 'غير باهظ الثمن، أو أقل تكلفة من المعتاد.' },
+          { word: 'city centre', pos: 'n', def: 'the main or central part of a city.', arWord: 'وسط المدينة (اسم)', arDef: 'الجزء الرئيسي أو المركزي من المدينة.' },
+          { word: 'expensive', pos: 'adj', def: 'costs a lot of money; not cheap.', arWord: 'غالي / مُكلّف (صفة)', arDef: 'يكلّف الكثير من المال؛ ليس رخيصاً.' },
+          { word: 'local', pos: 'adj', def: 'relating to a particular area, city or town.', arWord: 'محلي (صفة)', arDef: 'يتعلق بمنطقة أو مدينة أو بلدة معيّنة.' },
+          { word: 'noisy', pos: 'adj', def: 'loud; makes a lot of noise.', arWord: 'مُزعج / صاخب (صفة)', arDef: 'عالي الصوت؛ يُحدث الكثير من الضوضاء.' },
+          { word: 'quiet', pos: 'adj', def: 'makes little or no noise.', arWord: 'هادئ (صفة)', arDef: 'يُصدر القليل من الضجيج أو لا يُصدر أي ضجيج على الإطلاق.' },
+          { word: 'population', pos: 'n', def: 'the number of people living in a place.', arWord: 'عدد السكان (اسم)', arDef: 'عدد الأشخاص الذين يعيشون في مكان ما.' },
+          { word: 'expert', pos: 'n', def: 'somebody who has a lot of skill in or knowledge about something.', arWord: 'خبير (اسم)', arDef: 'شخص يمتلك قدراً كبيراً من المهارة أو المعرفة حول شيء معين.' },
+          { word: 'countryside', pos: 'n', def: 'land that is not in towns or cities and may have farms and fields.', arWord: 'الريف (اسم)', arDef: 'أراضٍ تقع خارج المدن أو البلدات، وقد تحتوي على مزارع وحقول.' },
+          { word: 'opportunity', pos: 'n', def: 'a chance to do something.', arWord: 'فرصة (اسم)', arDef: 'إمكانية للقيام بشيء ما.' },
+          { word: 'pollution', pos: 'n', def: 'damage caused to water, air and land by harmful materials or waste.', arWord: 'التلوث (اسم)', arDef: 'الضرر الذي يلحق بالمياه والهواء والأرض نتيجة مواد ضارة أو نفايات.' },
+          { word: 'modern', pos: 'adj', def: 'designed and made using the most recent ideas and methods.', arWord: 'حديث (صفة)', arDef: 'مُصمَّم ومصنوع باستخدام أحدث الأفكار والأساليب.' },
+          { word: 'traffic', pos: 'n', def: 'the cars, lorries and other vehicles using a road.', arWord: 'حركة المرور (اسم)', arDef: 'السيارات والشاحنات والمركبات الأخرى التي تستخدم الطريق.' },
+          { word: 'capital', pos: 'n', def: 'the most important city in a country or state; where the government is.', arWord: 'العاصمة (اسم)', arDef: 'المدينة الأكثر أهمية في دولة أو ولاية؛ حيث يوجد بها مقر الحكومة.' }
+        ]
+      },
+      {
+        id: 'u2-rw-2',
+        book: 'Unlock 2',
+        skill: 'RW',
+        skillLabel: 'Reading & Writing',
+        unitTitle: 'Unit 2',
+        subtitle: 'Festivals & Traditions',
+        words: [
+          { word: 'activities', pos: 'n', def: 'things people do for fun.', arWord: 'أنشطة (اسم)', arDef: 'أشياء يقوم بها الناس من أجل المتعة والترفيه.' },
+          { word: 'highlight', pos: 'n', def: 'most enjoyable part.', arWord: 'الجزء الأكثر متعة / أكثر أهمية (اسم)', arDef: 'الجزء الأكثر متعة.' },
+          { word: 'history', pos: 'n', def: 'something that has been done or experienced repeatedly over a long period.', arWord: 'تاريخ (اسم)', arDef: 'شيء تم القيام به أو تجربته بشكل متكرر على مدى فترة طويلة.' },
+          { word: 'popular', pos: 'adj', def: 'liked by many people.', arWord: 'محبوب / ذو شعبية (صفة)', arDef: 'يحبه ويفضله الكثير من الناس.' },
+          { word: 'take part', pos: 'phr v', def: 'do an activity with other people.', arWord: 'يشارك (فعل مركب)', arDef: 'القيام بنشاط ما مع أشخاص آخرين.' },
+          { word: 'visitors', pos: 'n', def: 'people who go to see a person or place.', arWord: 'زوار / ضيوف (اسم)', arDef: 'أشخاص يذهبون لرؤية شخص ما أو زيارة مكان ما.' },
+          { word: 'celebrate', pos: 'v', def: 'to do something enjoyable because it is a special occasion.', arWord: 'يحتفل (فعل)', arDef: 'القيام بعمل ممتع بمناسبة خاصة.' },
+          { word: 'culture', pos: 'n', def: 'the habits, traditions and beliefs of a country.', arWord: 'ثقافة (اسم)', arDef: 'عادات وتقاليد ومعتقدات بلد ما.' },
+          { word: 'fireworks', pos: 'n', def: 'small objects which explode to make a loud noise and bright colours in the night sky.', arWord: 'ألعاب نارية (اسم)', arDef: 'أجسام صغيرة تنفجر لتُحدث ضجيجاً عالياً وألواناً زاهية في سماء الليل.' },
+          { word: 'gift', pos: 'n', def: 'something that you give to somebody.', arWord: 'هدية (اسم)', arDef: 'شيء تقدّمه لشخص ما.' },
+          { word: 'lucky', pos: 'adj', def: 'causing good things to happen.', arWord: 'محظوظ (صفة)', arDef: 'ما يتسبب في حدوث أمور جيدة.' },
+          { word: 'traditional', pos: 'adj', def: 'following ways of behaving or doing things that have continued in a group of people for a long time.', arWord: 'تقليدي (صفة)', arDef: 'اتباع أساليب وسلوكيات مستمرة لدى مجموعة من الناس منذ وقت طويل.' }
+        ]
+      },
+      {
+        id: 'u2-rw-3',
+        book: 'Unlock 2',
+        skill: 'RW',
+        skillLabel: 'Reading & Writing',
+        unitTitle: 'Unit 3',
+        subtitle: 'Internet & Technology',
+        words: [
+          { word: 'affect', pos: 'v', def: 'to influence somebody or something; to cause change.', arWord: 'يؤثر (فعل)', arDef: 'التأثير على شخص أو شيء ما؛ إحداث تغيير.' },
+          { word: 'creative', pos: 'adj', def: 'good at thinking of new ideas or creating new and unusual things.', arWord: 'مبدع (صفة)', arDef: 'بارع في التفكير بأفكار جديدة أو ابتكار أشياء جديدة وغير مألوفة.' },
+          { word: 'download', pos: 'v', def: 'to copy programs, music or other information electronically from the internet to your device (e.g. a computer).', arWord: 'يُحمّل / يُنزّل (فعل)', arDef: 'نسخ برامج أو موسيقى أو معلومات أخرى إلكترونياً من الإنترنت إلى جهازك.' },
+          { word: 'educational', pos: 'adj', def: 'providing or relating to teaching and learning.', arWord: 'تعليمي (صفة)', arDef: 'يتعلق بالتعليم والتعلم أو يوفّرهما.' },
+          { word: 'imagination', pos: 'n', def: 'the part of your mind that creates ideas or pictures of things that are not real or that you have not seen.', arWord: 'خيال (اسم)', arDef: 'جزء من عقلك الذي يبتكر أفكاراً أو صوراً لأشياء غير حقيقية أو لم يسبق لك رؤيتها.' },
+          { word: 'improve', pos: 'v', def: 'to get better or to make something better.', arWord: 'يُحسّن / يُطوّر (فعل)', arDef: 'أن يصبح أفضل أو يجعل شيئاً ما أفضل.' },
+          { word: 'secret', pos: 'adj', def: 'not known or seen by other people.', arWord: 'سري (صفة)', arDef: 'غير معروف أو غير مرئي للآخرين.' },
+          { word: 'interests', pos: 'n', def: 'things you enjoy doing or learning about.', arWord: 'اهتمامات (اسم)', arDef: 'أشياء تستمتع بالقيام بها أو التعلم عنها.' },
+          { word: 'adverts', pos: 'n', def: 'pictures, short films, etc. that tell people about things they can buy.', arWord: 'إعلانات (اسم)', arDef: 'صور أو أفلام قصيرة، وما إلى ذلك، تُعرّف الناس بأشياء يمكنهم شراؤها.' },
+          { word: 'security', pos: 'n', def: 'the things that are done to keep somebody or something safe.', arWord: 'أمان / حماية (اسم)', arDef: 'الأشياء التي تُفعل للحفاظ على سلامة شخص أو شيء ما.' },
+          { word: 'record', pos: 'v', def: 'to store sounds, pictures or information on a camera, computer, smartphone or other device so that they can be used in the future.', arWord: 'يُسجّل (فعل)', arDef: 'تخزين أصوات أو صور أو معلومات على كاميرا أو حاسوب أو هاتف ذكي لاستخدامها في المستقبل.' },
+          { word: 'collect', pos: 'v', def: 'to get things from different places and bring them together.', arWord: 'يجمع (فعل)', arDef: 'جلب أشياء من أماكن مختلفة ووضعها معاً.' },
+          { word: 'free', pos: 'adj', def: 'costing no money.', arWord: 'مجاني (صفة)', arDef: 'لا يتطلب دفع مال.' }
+        ]
+      },
+      {
+        id: 'u2-rw-4',
+        book: 'Unlock 2',
+        skill: 'RW',
+        skillLabel: 'Reading & Writing',
+        unitTitle: 'Unit 4',
+        subtitle: 'Weather & Climate',
+        words: [
+          { word: 'careful', pos: 'adj', def: 'paying attention to what you do so that you don\'t have an accident.', arWord: 'حذر / حريص (صفة)', arDef: 'الانتباه والتركيز فيما تفعله لتجنب وقوع حادث.' },
+          { word: 'drop', pos: 'v', def: 'to decrease; to fall or go down.', arWord: 'ينخفض / يهبط (فعل)', arDef: 'ينخفض؛ يسقط أو يهبط.' },
+          { word: 'decide', pos: 'v', def: 'to choose between one possibility and another.', arWord: 'يُقرّر (فعل)', arDef: 'أن تختار بين احتمال وآخر.' },
+          { word: 'shock', pos: 'n', def: 'a big, unpleasant surprise.', arWord: 'صدمة (اسم)', arDef: 'مفاجأة كبيرة وغير سارة.' },
+          { word: 'rise', pos: 'v', def: 'to increase; to go up.', arWord: 'يزداد (فعل)', arDef: 'يزداد؛ يرتفع.' },
+          { word: 'precipitation', pos: 'n', def: 'water that falls to the ground as rain or snow.', arWord: 'هطول أمطار أو ثلوج (اسم)', arDef: 'المياه التي تسقط على الأرض على هيئة مطر أو ثلج.' },
+          { word: 'almost', pos: 'adv', def: 'nearly but not exactly.', arWord: 'تقريباً (ظرف)', arDef: 'قريباً من الشيء ولكن ليس تماماً.' },
+          { word: 'cover', pos: 'v', def: 'to lie on the surface of something.', arWord: 'يُغطّي (فعل)', arDef: 'أن يقع الشيء على سطح شيء ما.' },
+          { word: 'dangerous', pos: 'adj', def: 'able to harm or hurt somebody or something.', arWord: 'خطير (صفة)', arDef: 'قادر على إلحاق الضرر أو الأذى بشخص ما أو شيء ما.' },
+          { word: 'lasted', pos: 'v', def: 'continued for a period of time.', arWord: 'استمرّ / دام (فعل)', arDef: 'استمرّ لفترة زمنية محددة.' },
+          { word: 'lightning', pos: 'n', def: 'a flash of bright light in the sky during a storm.', arWord: 'البرق (اسم)', arDef: 'وميض من الضوء الساطع في السماء أثناء العاصفة.' },
+          { word: 'thunder', pos: 'n', def: 'the sudden loud noise that comes after a flash of bright light in the sky during a storm.', arWord: 'رعد (اسم)', arDef: 'الصوت المدوي والمفاجئ الذي يأتي بعد وميض ضوء ساطع في السماء أثناء العاصفة.' },
+          { word: 'huge', pos: 'adj', def: 'very big.', arWord: 'ضخم (صفة)', arDef: 'كبير جداً.' }
+        ]
+      }
+    ];
+
+    // Words in the PDF that are word + Arabic translation only (no English definition)
+    const TRANS_ONLY_MAP = {
+      'u1-ls-7': new Set(['sandwich', 'noodles', 'pizza', 'salad', 'taco', 'chips', 'burger', 'pasta']),
+      'u2-ls-1': new Set(['is located', 'area', 'traffic', 'lake', 'woods', 'field']),
+      'u2-ls-2': new Set(['celebrate', 'costumes', 'dish', 'decorates', 'fireworks', 'gifts', 'parade']),
+      'u2-ls-3': new Set([
+        'computer / laptop', 'go online', 'keyboard', 'log in', 'mouse', 'password',
+        'shut down', 'the cloud', 'turn off / on', 'Wi-Fi', 'accident', 'disability',
+        'look after', 'assistant', 'delivers', 'research', 'collected', 'information', 'developed'
+      ]),
+      'u2-ls-4': new Set([
+        'prefer', 'cool', 'angry', 'humid', 'dry', 'upset', 'energy',
+        'become', 'unusual', 'discover', 'disappear', 'believe', 'carefully'
+      ]),
+      'u1-rw-7': new Set(['cereal', 'dish', 'fish', 'meal', 'meat', 'milk', 'rice', 'served with', 'vegetables']),
+      'u1-rw-8': new Set(['bicycle', 'metro', 'motorbike', 'on foot', 'traffic', 'train'])
+    };
+
+    // Flatten all words with unit metadata and question type ('trans' or 'def')
+    const ALL_WORDS = UNITS.flatMap(u =>
+      u.words.map((w, idx) => ({
+        ...w,
+        type: (TRANS_ONLY_MAP[u.id] && TRANS_ONLY_MAP[u.id].has(w.word)) ? 'trans' : 'def',
+        uid: `${u.id}-${idx}`,
+        unitId: u.id,
+        unitLabel: `${u.book} ${u.skill} • ${u.unitTitle}`
+      }))
+    );
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const state = {
+      view: 'home', // 'home' | 'quiz' | 'results'
+      filter: 'all', // 'all' | 'LS' | 'RW'
+      shuffleQuestions: true,
+      shuffleOptions: true,
+      autoSpeak: false,
+      sfxEnabled: true,
+      accent: 'en-US',
+      darkMode: false,
+
+      // Active quiz session
+      quizMode: null, // 'unit' | 'all' | 'random' | 'mistakes'
+      quizSourceId: null,
+      quizTitle: '',
+      quizBadge: '',
+      questions: [],
+      currentIndex: 0,
+      answered: false,
+      selectedOptionUid: null,
+      correctCount: 0,
+      wrongCount: 0,
+      mistakes: [],
+      bestScores: {}
+    };
+
+    function loadSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('unlock_vocab_quiz_v1') || '{}');
+        if (typeof saved.shuffleQuestions === 'boolean') state.shuffleQuestions = saved.shuffleQuestions;
+        if (typeof saved.shuffleOptions === 'boolean') state.shuffleOptions = saved.shuffleOptions;
+        if (typeof saved.autoSpeak === 'boolean') state.autoSpeak = saved.autoSpeak;
+        if (typeof saved.sfxEnabled === 'boolean') state.sfxEnabled = saved.sfxEnabled;
+        if (saved.accent) state.accent = saved.accent;
+        if (typeof saved.darkMode === 'boolean') state.darkMode = saved.darkMode;
+        if (saved.bestScores && typeof saved.bestScores === 'object') state.bestScores = saved.bestScores;
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem('unlock_vocab_quiz_v1', JSON.stringify({
+          shuffleQuestions: state.shuffleQuestions,
+          shuffleOptions: state.shuffleOptions,
+          autoSpeak: state.autoSpeak,
+          sfxEnabled: state.sfxEnabled,
+          accent: state.accent,
+          darkMode: state.darkMode,
+          bestScores: state.bestScores
+        }));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // AUDIO: SPEECH SYNTHESIS & GENTLE WEB AUDIO SFX
+    // =========================================================================
+    let audioCtx = null;
+
+    function playTone(isCorrect) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(180, now + 0.2);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم النطق الصوتي');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        // Clean slashes for smoother pronunciation
+        const clean = text.replace(/\s*\/\s*/g, ' or ');
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = state.accent;
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const exact = voices.find(v => v.lang === state.accent);
+        const fallback = voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (exact) utter.voice = exact;
+        else if (fallback) utter.voice = fallback;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('تعذّر تشغيل الصوت');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildOptionsForWord(targetWord) {
+      const normalizedTarget = targetWord.word.trim().toLowerCase();
+      const normalizedAr = targetWord.arWord.trim();
+      const isTrans = targetWord.type === 'trans';
+
+      // Prefer distractors of the same type & same unit first, then same unit, then same type across units, then any
+      const sameUnitSameType = ALL_WORDS.filter(
+        w => w.unitId === targetWord.unitId && w.type === targetWord.type && w.word.trim().toLowerCase() !== normalizedTarget
+      );
+      const sameUnitAny = ALL_WORDS.filter(
+        w => w.unitId === targetWord.unitId && w.word.trim().toLowerCase() !== normalizedTarget
+      );
+      const otherSameType = ALL_WORDS.filter(
+        w => w.unitId !== targetWord.unitId && w.type === targetWord.type && w.word.trim().toLowerCase() !== normalizedTarget
+      );
+      const otherAny = ALL_WORDS.filter(
+        w => w.unitId !== targetWord.unitId && w.word.trim().toLowerCase() !== normalizedTarget
+      );
+
+      const picked = [];
+      const seenWords = new Set([normalizedTarget]);
+      const seenAr = new Set([normalizedAr]);
+
+      function pickFrom(pool) {
+        const shuffled = shuffleArray(pool);
+        for (const item of shuffled) {
+          if (picked.length >= 3) break;
+          const key = item.word.trim().toLowerCase();
+          const arKey = item.arWord.trim();
+          if (!seenWords.has(key) && (!isTrans || !seenAr.has(arKey))) {
+            seenWords.add(key);
+            seenAr.add(arKey);
+            picked.push(item);
+          }
+        }
+      }
+
+      pickFrom(sameUnitSameType);
+      if (picked.length < 3) pickFrom(sameUnitAny);
+      if (picked.length < 3) pickFrom(otherSameType);
+      if (picked.length < 3) pickFrom(otherAny);
+
+      const options = [targetWord, ...picked];
+      if (state.shuffleOptions) {
+        return shuffleArray(options);
+      } else {
+        return isTrans
+          ? options.sort((a, b) => a.arWord.localeCompare(b.arWord, 'ar'))
+          : options.sort((a, b) => a.word.localeCompare(b.word));
+      }
+    }
+
+    function startQuiz({ mode, sourceId, title, badge, wordList }) {
+      const baseList = state.shuffleQuestions ? shuffleArray(wordList) : [...wordList];
+      state.quizMode = mode;
+      state.quizSourceId = sourceId;
+      state.quizTitle = title;
+      state.quizBadge = badge;
+      state.questions = baseList.map(w => ({
+        target: w,
+        options: buildOptionsForWord(w)
+      }));
+      state.currentIndex = 0;
+      state.answered = false;
+      state.selectedOptionUid = null;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.mistakes = [];
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function startUnitQuiz(unitId) {
+      const unit = UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+      const unitWords = ALL_WORDS.filter(w => w.unitId === unitId);
+      startQuiz({
+        mode: 'unit',
+        sourceId: unitId,
+        title: `${unit.book} ${unit.skill} — ${unit.unitTitle} (${unit.subtitle})`,
+        badge: `${unit.book} ${unit.skill}`,
+        wordList: unitWords
+      });
+    }
+
+    function startAllUnitsQuiz() {
+      startQuiz({
+        mode: 'all',
+        sourceId: 'all',
+        title: 'اختبار شامل لجميع الوحدات',
+        badge: 'جميع الوحدات',
+        wordList: ALL_WORDS
+      });
+    }
+
+    function startRandomQuiz() {
+      const count = parseInt(document.getElementById('random-count-select').value, 10) || 20;
+      const pool = shuffleArray(ALL_WORDS).slice(0, Math.min(count, ALL_WORDS.length));
+      startQuiz({
+        mode: 'random',
+        sourceId: `random-${count}`,
+        title: `اختبار أسئلة عشوائية (${pool.length} سؤال)`,
+        badge: 'أسئلة عشوائية',
+        wordList: pool
+      });
+    }
+
+    function retryMistakesQuiz() {
+      if (!state.mistakes.length) return;
+      startQuiz({
+        mode: 'mistakes',
+        sourceId: state.quizSourceId,
+        title: `مراجعة الأخطاء — ${state.quizTitle}`,
+        badge: 'مراجعة الأخطاء',
+        wordList: state.mistakes
+      });
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+    }
+
+    function syncSettingsUI() {
+      document.getElementById('toggle-shuffle-q').checked = state.shuffleQuestions;
+      document.getElementById('toggle-shuffle-o').checked = state.shuffleOptions;
+      document.getElementById('toggle-auto-speak').checked = state.autoSpeak;
+      document.getElementById('toggle-sfx').checked = state.sfxEnabled;
+      document.getElementById('select-accent').value = state.accent;
+
+      const pillQ = document.getElementById('pill-shuffle-q');
+      const pillO = document.getElementById('pill-shuffle-o');
+      document.getElementById('pill-shuffle-q-state').textContent = state.shuffleQuestions ? 'مفعّل' : 'مغلق';
+      document.getElementById('pill-shuffle-o-state').textContent = state.shuffleOptions ? 'مفعّل' : 'مغلق';
+
+      const activeCls = 'bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-900/50 dark:text-brand-300 dark:border-brand-700';
+      const inactiveCls = 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700';
+
+      pillQ.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors border ${state.shuffleQuestions ? activeCls : inactiveCls}`;
+      pillO.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors border ${state.shuffleOptions ? activeCls : inactiveCls}`;
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('view-quiz').classList.toggle('hidden', viewName !== 'quiz');
+      document.getElementById('view-results').classList.toggle('hidden', viewName !== 'results');
+      const backBtn = document.getElementById('btn-back-home');
+      backBtn.classList.toggle('hidden', viewName === 'home');
+      backBtn.classList.toggle('flex', viewName !== 'home');
+      if (viewName === 'home') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        renderHomeUnits();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomeUnits() {
+      document.getElementById('total-vocab-badge').textContent = `${ALL_WORDS.length} كلمة • ${UNITS.length} وحدة`;
+      document.getElementById('all-units-count-label').textContent = `${ALL_WORDS.length} سؤال`;
+
+      // Update filter tabs
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const isAct = btn.dataset.filter === state.filter;
+        btn.className = `filter-tab px-3 py-1.5 rounded-md transition-colors ${
+          isAct
+            ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+        }`;
+      });
+
+      const container = document.getElementById('units-container');
+      container.innerHTML = '';
+
+      const groups = [
+        { key: 'Unlock 1-LS', book: 'Unlock 1', skill: 'LS', title: 'Unlock 1 — Listening & Speaking', badgeCls: 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border-teal-200/70 dark:border-teal-800' },
+        { key: 'Unlock 2-LS', book: 'Unlock 2', skill: 'LS', title: 'Unlock 2 — Listening & Speaking', badgeCls: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-800' },
+        { key: 'Unlock 1-RW', book: 'Unlock 1', skill: 'RW', title: 'Unlock 1 — Reading & Writing', badgeCls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200/70 dark:border-amber-800' },
+        { key: 'Unlock 2-RW', book: 'Unlock 2', skill: 'RW', title: 'Unlock 2 — Reading & Writing', badgeCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-800' }
+      ];
+
+      groups.forEach(group => {
+        if (state.filter !== 'all' && group.skill !== state.filter) return;
+        const groupUnits = UNITS.filter(u => u.book === group.book && u.skill === group.skill);
+        if (!groupUnits.length) return;
+
+        const section = document.createElement('div');
+        section.className = 'space-y-3';
+        section.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 font-en">${group.title}</h2>
+            <span class="text-xs font-medium text-slate-400">${groupUnits.length} وحدات</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${groupUnits.map(u => {
+              const best = state.bestScores[u.id];
+              const bestHtml = best !== undefined
+                ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-en">Best ${best}%</span>`
+                : `<span class="text-[11px] text-slate-400">ابدأ الآن</span>`;
+              return `
+                <button data-unit-id="${u.id}" class="unit-card group text-right bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm hover:shadow-md hover:border-brand-400 dark:hover:border-brand-600 transition-all flex flex-col justify-between gap-4 active:scale-[0.99]">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border font-en ${group.badgeCls}">${u.book} ${u.skill}</span>
+                      <span class="text-xs font-semibold text-slate-400">${u.words.length} كلمة</span>
+                    </div>
+                    <div>
+                      <div class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-brand-300 transition-colors font-en">${u.unitTitle}</div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400 font-en">${u.subtitle}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
+                    ${bestHtml}
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-brand-600 group-hover:text-white text-slate-500 flex items-center justify-center transition-colors">
+                      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        container.appendChild(section);
+      });
+
+      container.querySelectorAll('.unit-card').forEach(card => {
+        card.addEventListener('click', () => startUnitQuiz(card.dataset.unitId));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return showResults();
+
+      state.answered = false;
+      state.selectedOptionUid = null;
+
+      document.getElementById('quiz-badge').textContent = state.quizBadge;
+      document.getElementById('quiz-title').textContent = state.quizTitle;
+      document.getElementById('score-correct').textContent = state.correctCount;
+      document.getElementById('score-wrong').textContent = state.wrongCount;
+      document.getElementById('question-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+
+      const pct = Math.round((state.currentIndex / state.questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      // Show unit tag in multi-unit modes
+      const unitTag = document.getElementById('question-unit-tag');
+      if (state.quizMode === 'all' || state.quizMode === 'random' || state.quizMode === 'mistakes') {
+        unitTag.textContent = q.target.unitLabel;
+        unitTag.classList.remove('hidden');
+      } else {
+        unitTag.classList.add('hidden');
+      }
+
+      const isTrans = q.target.type === 'trans';
+      const promptLabelEl = document.getElementById('question-prompt-label');
+      const qTextEl = document.getElementById('question-text');
+
+      if (isTrans) {
+        promptLabelEl.textContent = 'Choose the correct Arabic translation for this word';
+        qTextEl.textContent = q.target.word;
+        qTextEl.className = 'text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug font-en';
+      } else {
+        promptLabelEl.textContent = 'Choose the correct word for this definition';
+        qTextEl.textContent = q.target.def;
+        qTextEl.className = 'text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed font-en';
+      }
+
+      // Hide Arabic translation until answered
+      const qTrans = document.getElementById('question-translation');
+      qTrans.classList.add('hidden');
+      document.getElementById('question-translation-text').textContent = isTrans
+        ? `المعنى الصحيح: ${q.target.arWord}`
+        : q.target.arDef;
+
+      // Hide feedback bar
+      document.getElementById('feedback-bar').classList.add('hidden');
+
+      // Render 4 options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsList = document.getElementById('options-list');
+      optionsList.setAttribute('dir', isTrans ? 'rtl' : 'ltr');
+      optionsList.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'option-btn relative w-full rounded-xl border-2 border-slate-200 dark:border-slate-700/90 bg-slate-50/50 dark:bg-slate-800/40 hover:border-brand-400 dark:hover:border-brand-500 hover:bg-brand-50/40 dark:hover:bg-brand-900/20 transition-all cursor-pointer select-none p-3.5 sm:p-4';
+        wrapper.dataset.uid = opt.uid;
+        wrapper.dataset.index = idx;
+
+        if (isTrans) {
+          wrapper.innerHTML = `
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="opt-letter w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold text-sm flex items-center justify-center shrink-0 font-en transition-colors">
+                  ${letters[idx]}
+                </span>
+                <div class="min-w-0 text-right">
+                  <div class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+                    ${opt.arWord}
+                  </div>
+                  <div dir="ltr" class="opt-ar hidden translation-reveal text-xs text-slate-500 dark:text-slate-400 mt-1 text-right font-en">
+                    ${opt.word}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="opt-status-icon hidden"></span>
+                <button type="button" class="btn-opt-speak hidden p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:text-brand-300 dark:hover:bg-brand-900/40 transition-colors" title="نطق الكلمة بالإنجليزية" aria-label="نطق الكلمة ${opt.word}">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          wrapper.innerHTML = `
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="opt-letter w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold text-sm flex items-center justify-center shrink-0 font-en transition-colors">
+                  ${letters[idx]}
+                </span>
+                <div class="min-w-0 text-left">
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span class="opt-word text-base sm:text-lg font-semibold text-slate-900 dark:text-white font-en">${opt.word}</span>
+                    ${opt.pos ? `<span class="text-xs text-slate-400 font-en">(${opt.pos})</span>` : ''}
+                  </div>
+                  <div dir="rtl" class="opt-ar hidden translation-reveal text-xs text-slate-500 dark:text-slate-400 mt-1 text-right">
+                    ${opt.arWord}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="opt-status-icon hidden"></span>
+                <button type="button" class="btn-opt-speak p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:text-brand-300 dark:hover:bg-brand-900/40 transition-colors" title="نطق الكلمة" aria-label="نطق الكلمة ${opt.word}">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Audio button inside option (stops propagation so it doesn't answer)
+        wrapper.querySelector('.btn-opt-speak').addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakText(opt.word);
+        });
+
+        wrapper.addEventListener('click', () => handleSelectOption(opt.uid));
+        optionsList.appendChild(wrapper);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleSelectOption(chosenUid) {
+      if (state.answered) return;
+      state.answered = true;
+      state.selectedOptionUid = chosenUid;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = chosenUid === q.target.uid;
+
+      if (isCorrect) {
+        state.correctCount++;
+      } else {
+        state.wrongCount++;
+        state.mistakes.push(q.target);
+      }
+
+      playTone(isCorrect);
+      if (state.autoSpeak) {
+        speakText(q.target.word);
+      }
+
+      // Update live counters & progress bar
+      document.getElementById('score-correct').textContent = state.correctCount;
+      document.getElementById('score-wrong').textContent = state.wrongCount;
+      const pct = Math.round(((state.currentIndex + 1) / state.questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      // Reveal Arabic translation under the question
+      document.getElementById('question-translation').classList.remove('hidden');
+
+      // Style all 4 options and reveal Arabic translation under each option
+      document.querySelectorAll('#options-list .option-btn').forEach(el => {
+        const uid = el.dataset.uid;
+        const letterEl = el.querySelector('.opt-letter');
+        const statusEl = el.querySelector('.opt-status-icon');
+        const arEl = el.querySelector('.opt-ar');
+
+        arEl.classList.remove('hidden');
+        const speakBtn = el.querySelector('.btn-opt-speak');
+        if (speakBtn) speakBtn.classList.remove('hidden');
+        el.classList.remove('cursor-pointer', 'hover:border-brand-400', 'dark:hover:border-brand-500', 'hover:bg-brand-50/40', 'dark:hover:bg-brand-900/20');
+        el.classList.add('cursor-default');
+
+        if (uid === q.target.uid) {
+          // Correct option (always highlighted in green)
+          el.classList.remove('border-slate-200', 'dark:border-slate-700/90', 'bg-slate-50/50', 'dark:bg-slate-800/40');
+          el.classList.add('border-emerald-500', 'bg-emerald-50/80', 'dark:bg-emerald-950/40', 'dark:border-emerald-500');
+          letterEl.className = 'opt-letter w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0 font-en';
+          statusEl.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>';
+          statusEl.classList.remove('hidden');
+        } else if (uid === chosenUid && !isCorrect) {
+          // Wrongly chosen option (highlighted in rose/red)
+          el.classList.remove('border-slate-200', 'dark:border-slate-700/90', 'bg-slate-50/50', 'dark:bg-slate-800/40');
+          el.classList.add('border-rose-500', 'bg-rose-50/80', 'dark:bg-rose-950/40', 'dark:border-rose-500');
+          letterEl.className = 'opt-letter w-8 h-8 rounded-lg bg-rose-500 text-white font-bold text-sm flex items-center justify-center shrink-0 font-en';
+          statusEl.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 dark:text-rose-400"></i>';
+          statusEl.classList.remove('hidden');
+        } else {
+          // Unselected neutral option
+          el.classList.add('opacity-75');
+        }
+      });
+
+      // Feedback bar
+      const feedbackMsg = document.getElementById('feedback-message');
+      if (isCorrect) {
+        feedbackMsg.innerHTML = `
+          <span class="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4"></i>
+          </span>
+          <span class="text-emerald-700 dark:text-emerald-300 font-bold">إجابة صحيحة! أحسنت.</span>
+        `;
+      } else {
+        feedbackMsg.innerHTML = `
+          <span class="w-7 h-7 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </span>
+          <span class="text-rose-700 dark:text-rose-300">
+            إجابة خاطئة — الصحيح هو: <strong class="${q.target.type === 'trans' ? '' : 'font-en'} text-slate-900 dark:text-white">${q.target.type === 'trans' ? q.target.arWord : q.target.word}</strong>
+          </span>
+        `;
+      }
+
+      const isLast = state.currentIndex === state.questions.length - 1;
+      document.getElementById('btn-next-label').textContent = isLast ? 'عرض النتيجة' : 'السؤال التالي';
+      document.getElementById('feedback-bar').classList.remove('hidden');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = state.questions.length || 1;
+      const percent = Math.round((state.correctCount / total) * 100);
+
+      // Save best score for unit quizzes
+      if (state.quizMode === 'unit' && state.quizSourceId) {
+        const prev = state.bestScores[state.quizSourceId] ?? -1;
+        if (percent > prev) {
+          state.bestScores[state.quizSourceId] = percent;
+          saveSettings();
+        }
+      }
+
+      document.getElementById('res-percent').textContent = `${percent}%`;
+      document.getElementById('res-correct').textContent = state.correctCount;
+      document.getElementById('res-wrong').textContent = state.wrongCount;
+      document.getElementById('result-subtitle').textContent = `${state.quizTitle} • ${state.correctCount} من ${total} إجابة صحيحة`;
+
+      const heading = document.getElementById('result-heading');
+      if (percent >= 90) heading.textContent = 'ممتاز جداً! إتقان رائع';
+      else if (percent >= 75) heading.textContent = 'أحسنت! أداء جميل';
+      else if (percent >= 50) heading.textContent = 'جيد، استمر في التدريب';
+      else heading.textContent = 'بداية جيدة — راجع الأخطاء وحاول مجدداً';
+
+      const retryMistakesBtn = document.getElementById('btn-retry-mistakes');
+      const mistakesBox = document.getElementById('mistakes-summary-box');
+      const mistakesList = document.getElementById('mistakes-list');
+
+      if (state.mistakes.length > 0) {
+        retryMistakesBtn.classList.remove('hidden');
+        retryMistakesBtn.classList.add('inline-flex');
+        document.getElementById('btn-retry-mistakes-label').textContent = `إعادة الأخطاء فقط (${state.mistakes.length})`;
+        mistakesBox.classList.remove('hidden');
+        mistakesList.innerHTML = state.mistakes.map(m => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slate-900 dark:text-white font-en">${m.word}</span>
+                <span class="text-xs text-brand-700 dark:text-brand-300 font-medium">${m.arWord}</span>
+              </div>
+              ${m.type === 'trans' ? '' : `
+                <p dir="ltr" class="text-xs text-slate-600 dark:text-slate-300 font-en text-left">${m.def}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${m.arDef}</p>
+              `}
+            </div>
+            <button type="button" data-speak="${m.word.replace(/"/g, '&quot;')}" class="btn-mistake-speak p-2 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-300 border border-slate-200 dark:border-slate-600 hover:bg-brand-50 transition-colors shrink-0" title="نطق الكلمة">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join('');
+
+        mistakesList.querySelectorAll('.btn-mistake-speak').forEach(btn => {
+          btn.addEventListener('click', () => speakText(btn.dataset.speak));
+        });
+      } else {
+        retryMistakesBtn.classList.add('hidden');
+        retryMistakesBtn.classList.remove('inline-flex');
+        mistakesBox.classList.add('hidden');
+      }
+
+      switchView('results');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function init() {
+      loadSettings();
+      applyTheme();
+      syncSettingsUI();
+      renderHomeUnits();
+
+      // Navigation
+      document.getElementById('btn-home-logo').addEventListener('click', () => switchView('home'));
+      document.getElementById('btn-back-home').addEventListener('click', () => switchView('home'));
+      document.getElementById('btn-results-home').addEventListener('click', () => switchView('home'));
+
+      // Settings drawer
+      document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+        document.getElementById('settings-drawer').classList.toggle('hidden');
+      });
+
+      // Theme toggle
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        applyTheme();
+        saveSettings();
+      });
+
+      // Settings controls
+      document.getElementById('toggle-shuffle-q').addEventListener('change', (e) => {
+        state.shuffleQuestions = e.target.checked;
+        syncSettingsUI();
+        saveSettings();
+      });
+      document.getElementById('toggle-shuffle-o').addEventListener('change', (e) => {
+        state.shuffleOptions = e.target.checked;
+        syncSettingsUI();
+        saveSettings();
+      });
+      document.getElementById('toggle-auto-speak').addEventListener('change', (e) => {
+        state.autoSpeak = e.target.checked;
+        saveSettings();
+      });
+      document.getElementById('toggle-sfx').addEventListener('change', (e) => {
+        state.sfxEnabled = e.target.checked;
+        saveSettings();
+      });
+      document.getElementById('select-accent').addEventListener('change', (e) => {
+        state.accent = e.target.value;
+        saveSettings();
+      });
+
+      // Quick pills on home
+      document.getElementById('pill-shuffle-q').addEventListener('click', () => {
+        state.shuffleQuestions = !state.shuffleQuestions;
+        syncSettingsUI();
+        saveSettings();
+      });
+      document.getElementById('pill-shuffle-o').addEventListener('click', () => {
+        state.shuffleOptions = !state.shuffleOptions;
+        syncSettingsUI();
+        saveSettings();
+      });
+
+      // Filter tabs
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          renderHomeUnits();
+        });
+      });
+
+      // Quick mode buttons
+      document.getElementById('btn-start-all').addEventListener('click', startAllUnitsQuiz);
+      document.getElementById('btn-start-random').addEventListener('click', startRandomQuiz);
+
+      // Quiz actions
+      document.getElementById('btn-speak-def').addEventListener('click', () => {
+        const q = state.questions[state.currentIndex];
+        if (q) speakText(q.target.type === 'trans' ? q.target.word : q.target.def);
+      });
+      document.getElementById('btn-speak-answer').addEventListener('click', () => {
+        const q = state.questions[state.currentIndex];
+        if (q) speakText(q.target.word);
+      });
+      document.getElementById('btn-next-question').addEventListener('click', nextQuestion);
+
+      document.getElementById('btn-reshuffle-restart').addEventListener('click', () => {
+        if (state.quizMode === 'unit') startUnitQuiz(state.quizSourceId);
+        else if (state.quizMode === 'all') startAllUnitsQuiz();
+        else if (state.quizMode === 'random') startRandomQuiz();
+        else if (state.quizMode === 'mistakes') {
+          const words = state.questions.map(q => q.target);
+          startQuiz({ mode: 'mistakes', sourceId: state.quizSourceId, title: state.quizTitle, badge: state.quizBadge, wordList: words });
+        }
+      });
+
+      // Results actions
+      document.getElementById('btn-retry-mistakes').addEventListener('click', retryMistakesQuiz);
+      document.getElementById('btn-retry-same').addEventListener('click', () => {
+        if (state.quizMode === 'unit') startUnitQuiz(state.quizSourceId);
+        else if (state.quizMode === 'all') startAllUnitsQuiz();
+        else if (state.quizMode === 'random') startRandomQuiz();
+        else startAllUnitsQuiz();
+      });
+
+      // Keyboard shortcuts during quiz
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'quiz') return;
+        if (!state.answered && ['1', '2', '3', '4'].includes(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          const q = state.questions[state.currentIndex];
+          if (q && q.options[idx]) handleSelectOption(q.options[idx].uid);
+        } else if (state.answered && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+
+      // Preload speech voices
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
